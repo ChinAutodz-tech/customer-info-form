@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>استمارة معلومات الزبون</title>
+<style>
+:root{color-scheme:light;--navy:#172554;--blue:#2563eb;--line:#dbe3ef;--muted:#64748b}
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#172033;font-family:Tahoma,Arial,sans-serif;line-height:1.6}
+main{max-width:850px;margin:36px auto;padding:0 16px}.sheet{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 36px #0f172a12;overflow:hidden}
+header{background:var(--navy);color:white;padding:28px 30px}h1{margin:0 0 4px;font-size:25px}.sub{color:#cbd5e1;font-size:13px;letter-spacing:.4px}
+.content{padding:28px}.notice{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:10px;padding:12px 14px;font-size:13px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-weight:700;font-size:14px}input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;font:inherit;font-size:15px;outline:none}input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb18}.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{border:0;border-radius:9px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer}.primary{background:var(--blue);color:white}.secondary{background:#e2e8f0;color:#1e293b}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 22px}
+@media(max-width:600px){main{margin:14px auto}.content{padding:20px}header{padding:22px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.meta{display:block}.meta span{display:block;margin-top:4px}}
+@media print{body{background:white}main{margin:0;padding:0}.sheet{box-shadow:none;border:0}header{background:#172554!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}.actions{display:none}}
+</style>
+</head>
+<body>
+<main><section class="sheet">
+<header><h1>استمارة معلومات الزبون</h1><div class="sub">FICHE DE RENSEIGNEMENTS CLIENT</div></header>
+<div class="content">
+<div class="notice">يرجى إدخال المعلومات الشخصية الأساسية فقط. لا تُدخل أرقام البطاقات البنكية أو أرقامها التسلسلية أو تواريخ انتهائها أو رموزها السرية.</div>
+<form id="clientForm">
+<div class="grid">
+<div class="field"><label for="first">الاسم</label><input id="first" name="first_name" autocomplete="given-name" required></div>
+<div class="field"><label for="last">اللقب</label><input id="last" name="last_name" autocomplete="family-name" required></div>
+<div class="field"><label for="phone">رقم الهاتف</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+<div class="field"><label for="birth">تاريخ الميلاد</label><input id="birth" name="birth_date" type="date"></div>
+<div class="field full"><label for="address">العنوان</label><input id="address" name="address" autocomplete="street-address"></div>
+<div class="field"><label for="birthplace">مكان الميلاد</label><input id="birthplace" name="birthplace"></div>
+</div>
+<div class="meta"><span>تاريخ التسجيل: <b id="today"></b></span><span>نموذج معلومات عام</span></div>
+<div class="actions"><button class="btn primary" type="button" onclick="window.print()">طباعة الاستمارة</button><button class="btn secondary" type="reset">مسح الحقول</button></div>
+</form>
+</div><footer>لا يتم إرسال البيانات إلى أي خادم أو حفظها تلقائياً في هذا الموقع.</footer>
+</section></main>
+<script>
+document.getElementById('today').textContent=new Intl.DateTimeFormat('ar-DZ',{year:'numeric',month:'long',day:'numeric'}).format(new Date());
+</script>
+</body></html>
